@@ -3,15 +3,15 @@ $f = 'c:\Users\Admin\Downloads\baloon\contact.html'
 $c = [System.IO.File]::ReadAllText($f, $enc)
 
 # Title & Meta
-$c = $c.Replace('Contact Aura Balloon Decoration Noida | Book Now', 'Contact Balloon Decorator Noida | Book Now +91 86396 58712')
-$c = $c.Replace('Contact Aura Balloon Decoration Noida. Call or WhatsApp +91 86396 58712 for birthday, anniversary, baby shower & all event decoration bookings.', 'Contact Aura Balloon Decoration Noida. Call or WhatsApp +91 86396 58712 for birthday, anniversary, baby shower & all event decoration. Serving Vijay Nagar, Palasia & all Noida areas.')
+$c = $c.Replace('Contact Aura Balloon Decoration Hanumangarh | Book Now', 'Contact Balloon Decorator Hanumangarh | Book Now +9189491 70550')
+$c = $c.Replace('Contact Aura Balloon Decoration Hanumangarh. Call or WhatsApp +9189491 70550 for birthday, anniversary, baby shower & all event decoration bookings.', 'Contact Aura Balloon Decoration Hanumangarh. Call or WhatsApp +9189491 70550 for birthday, anniversary, baby shower & all event decoration. Serving Vijay Nagar, Palasia & all Hanumangarh areas.')
 
 # OG & Twitter
-$c = $c.Replace('Contact Aura Balloon Decoration Noida | Book Your Event', 'Contact Balloon Decorator Noida | Book Your Event Now')
-$c = $c.Replace('Contact us for balloon decoration in Noida. Call or WhatsApp +91 86396 58712. Quick response guaranteed!', 'Contact Aura Balloon Decoration Noida. Call or WhatsApp +91 86396 58712 for all event decoration bookings. Serving Vijay Nagar, Palasia & all Noida areas!')
+$c = $c.Replace('Contact Aura Balloon Decoration Hanumangarh | Book Your Event', 'Contact Balloon Decorator Hanumangarh | Book Your Event Now')
+$c = $c.Replace('Contact us for balloon decoration in Hanumangarh. Call or WhatsApp +9189491 70550. Quick response guaranteed!', 'Contact Aura Balloon Decoration Hanumangarh. Call or WhatsApp +9189491 70550 for all event decoration bookings. Serving Vijay Nagar, Palasia & all Hanumangarh areas!')
 
 # BreadcrumbList schema improvement
-$c = $c.Replace('{"@type":"ListItem","position":2,"name":"Contact Us","item":"https://auraballoondecor.in//contact.html"}', '{"@type":"ListItem","position":2,"name":"Contact Balloon Decorator Noida","item":"https://auraballoondecor.in//contact.html"}')
+$c = $c.Replace('{"@type":"ListItem","position":2,"name":"Contact Us","item":"https://auraballoondecor.in//contact.html"}', '{"@type":"ListItem","position":2,"name":"Contact Balloon Decorator Hanumangarh","item":"https://auraballoondecor.in//contact.html"}')
 
 # Add LocalBusiness schema after breadcrumb schema
 $oldBread = '</script>
@@ -22,15 +22,15 @@ $newBread = '</script>
 {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  "name": "Aura Balloon Decoration Noida",
-  "description": "Best balloon and event decoration service in Noida for birthdays, anniversaries, weddings, baby showers, corporate events and all occasions.",
+  "name": "Aura Balloon Decoration Hanumangarh",
+  "description": "Best balloon and event decoration service in Hanumangarh for birthdays, anniversaries, weddings, baby showers, corporate events and all occasions.",
   "url": "https://auraballoondecor.in/",
-  "telephone": "+918639658712",
-  "email": "ramanmoond44@gmail.com",
+  "telephone": "+918949170550",
+  "email": "ikjoshi0001@gmail.com",
   "image": "https://auraballoondecor.in//image/banners/banner1.png",
   "address": {
     "@type": "PostalAddress",
-    "addressLocality": "Noida",
+    "addressLocality": "Hanumangarh",
     "addressRegion": "Madhya Pradesh",
     "addressCountry": "IN"
   },
@@ -43,13 +43,13 @@ $newBread = '</script>
   "priceRange": "Rs.799 - Rs.25000",
   "contactPoint": {
     "@type": "ContactPoint",
-    "telephone": "+918639658712",
+    "telephone": "+918949170550",
     "contactType": "customer service",
     "availableLanguage": ["Hindi","English"],
     "contactOption": "TollFree"
   },
-  "areaServed": ["Noida","Vijay Nagar","Palasia","Nipania","Rajendra Nagar","Rau","Khajrana","Lasudia","Bengali Square","Super Corridor","Scheme No 54","Scheme No 78","Mahalaxmi Nagar","Sudama Nagar","Navlakha","Pipliyahana","Silicon City","Dewas Naka","Bhawarkua","LIG","MIG","Patnipura","Geeta Bhawan","Musakhedi","Annapurna","Kanadia Road","Airport Road","MR10","Ring Road"],
-  "sameAs": ["https://www.instagram.com/shriballondecor_Noida"]
+  "areaServed": ["Hanumangarh","Vijay Nagar","Palasia","Nipania","Rajendra Nagar","Rau","Khajrana","Lasudia","Bengali Square","Super Corridor","Scheme No 54","Scheme No 78","Mahalaxmi Nagar","Sudama Nagar","Navlakha","Pipliyahana","Silicon City","Dewas Naka","Bhawarkua","LIG","MIG","Patnipura","Geeta Bhawan","Musakhedi","Annapurna","Kanadia Road","Airport Road","MR10","Ring Road"],
+  "sameAs": ["https://www.instagram.com/shriballondecor_Hanumangarh"]
 }
 </script>
 
@@ -61,22 +61,22 @@ $c = $c.Replace($oldBread, $newBread)
 $c = $c.Replace('<div class="ch">
   <img src="image/banners.png" alt="Contact Banner">
 </div>', '<div class="ch" style="margin-top:68px;background:linear-gradient(135deg,#1a1a2e 0%,#7c3aed 100%);padding:60px 5%;text-align:center">
-  <h1 style="font-family:Playfair Display,serif;color:#fff;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;margin-bottom:12px">Contact Balloon Decorator in Noida</h1>
-  <p style="color:rgba(255,255,255,.85);font-size:1rem;max-width:600px;margin:0 auto">Call or WhatsApp +91 86396 58712 for birthday, anniversary, wedding & all event decoration bookings across Noida</p>
+  <h1 style="font-family:Playfair Display,serif;color:#fff;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;margin-bottom:12px">Contact Balloon Decorator in Hanumangarh</h1>
+  <p style="color:rgba(255,255,255,.85);font-size:1rem;max-width:600px;margin:0 auto">Call or WhatsApp +9189491 70550 for birthday, anniversary, wedding & all event decoration bookings across Hanumangarh</p>
 </div>')
 
 # Contact info H2
-$c = $c.Replace('<h2>Contact Information</h2>', '<h2>Contact Aura Balloon Decoration Noida</h2>')
+$c = $c.Replace('<h2>Contact Information</h2>', '<h2>Contact Aura Balloon Decoration Hanumangarh</h2>')
 
 # Contact form H2
-$c = $c.Replace('<h2>Send us a Message</h2>', '<h2>Book Your Decoration in Noida</h2>')
-$c = $c.Replace('<p class="subtext">Fill out the form below and we''ll get back to you within 30 minutes!</p>', '<p class="subtext">Fill out the form below and we will get back to you within 30 minutes for your Noida decoration booking!</p>')
+$c = $c.Replace('<h2>Send us a Message</h2>', '<h2>Book Your Decoration in Hanumangarh</h2>')
+$c = $c.Replace('<p class="subtext">Fill out the form below and we''ll get back to you within 30 minutes!</p>', '<p class="subtext">Fill out the form below and we will get back to you within 30 minutes for your Hanumangarh decoration booking!</p>')
 
 # Map section H2
-$c = $c.Replace('<h2>&#x1F4CD; Find Us on Map</h2>', '<h2>&#x1F4CD; Aura Balloon Decoration - Noida Location</h2>')
+$c = $c.Replace('<h2>&#x1F4CD; Find Us on Map</h2>', '<h2>&#x1F4CD; Aura Balloon Decoration - Hanumangarh Location</h2>')
 
 # Location text
-$c = $c.Replace('<p>Noida, India<br>Serving 50+ cities across India</p>', '<p>Noida, Madhya Pradesh<br>Serving Vijay Nagar, Palasia, Nipania, Rajendra Nagar, Rau & all Noida areas</p>')
+$c = $c.Replace('<p>Hanumangarh, India<br>Serving 50+ cities across India</p>', '<p>Hanumangarh, Madhya Pradesh<br>Serving Vijay Nagar, Palasia, Nipania, Rajendra Nagar, Rau & all Hanumangarh areas</p>')
 
 # Add SEO content section before footer
 $seo = @'
@@ -86,13 +86,13 @@ $seo = @'
   <div style="max-width:900px;margin:0 auto">
     <div style="text-align:center;margin-bottom:28px">
       <span style="background:#7c3aed;color:#fff;padding:6px 18px;border-radius:20px;font-size:12px;font-weight:600;letter-spacing:1px">CONTACT US</span>
-      <h2 style="font-family:Playfair Display,serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:700;color:#1a1a2e;margin-top:12px">Balloon Decoration Service Areas in <span style="color:#7c3aed">Noida</span></h2>
+      <h2 style="font-family:Playfair Display,serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:700;color:#1a1a2e;margin-top:12px">Balloon Decoration Service Areas in <span style="color:#7c3aed">Hanumangarh</span></h2>
       <div style="width:50px;height:3px;background:#7c3aed;margin:12px auto 0"></div>
     </div>
     <div style="font-size:.92rem;color:#444;line-height:1.9">
-      <p>Aura Balloon Decoration is Noida's most trusted balloon and event decoration service. We provide <strong>Balloon Decoration in Noida</strong> for birthdays, anniversaries, baby showers, weddings, corporate events, festivals and all special occasions. Our team is available 24/7 and serves all areas of Noida including Vijay Nagar, Palasia, New Palasia, Old Palasia, Nipania, Rajendra Nagar, Khajrana, Lasudia, Bengali Square, Super Corridor, MR10, Ring Road, Scheme No 54, Scheme No 78, Mahalaxmi Nagar, Kanadia Road, Annapurna, Sudama Nagar, Navlakha, Pipliyahana, Silicon City, Dewas Naka, Airport Road, Bhawarkua, LIG, MIG, Patnipura, Geeta Bhawan, Musakhedi and Rau.</p>
-      <p style="margin-top:12px">To book your decoration, simply call us at <strong>+91 86396 58712</strong> or send us a WhatsApp message. Our team responds within 30 minutes and will help you choose the perfect decoration package for your event. You can also fill out the contact form above and we will reach out to you immediately.</p>
-      <p style="margin-top:12px">Whether you are looking for <strong>Birthday Decoration near me in Noida</strong>, <strong>Anniversary Decoration in Noida</strong>, or any other event decoration, Aura Balloon is your one-stop solution. We are open 24 hours, 7 days a week, 365 days a year.</p>
+      <p>Aura Balloon Decoration is Hanumangarh's most trusted balloon and event decoration service. We provide <strong>Balloon Decoration in Hanumangarh</strong> for birthdays, anniversaries, baby showers, weddings, corporate events, festivals and all special occasions. Our team is available 24/7 and serves all areas of Hanumangarh including Vijay Nagar, Palasia, New Palasia, Old Palasia, Nipania, Rajendra Nagar, Khajrana, Lasudia, Bengali Square, Super Corridor, MR10, Ring Road, Scheme No 54, Scheme No 78, Mahalaxmi Nagar, Kanadia Road, Annapurna, Sudama Nagar, Navlakha, Pipliyahana, Silicon City, Dewas Naka, Airport Road, Bhawarkua, LIG, MIG, Patnipura, Geeta Bhawan, Musakhedi and Rau.</p>
+      <p style="margin-top:12px">To book your decoration, simply call us at <strong>+9189491 70550</strong> or send us a WhatsApp message. Our team responds within 30 minutes and will help you choose the perfect decoration package for your event. You can also fill out the contact form above and we will reach out to you immediately.</p>
+      <p style="margin-top:12px">Whether you are looking for <strong>Birthday Decoration near me in Hanumangarh</strong>, <strong>Anniversary Decoration in Hanumangarh</strong>, or any other event decoration, Aura Balloon is your one-stop solution. We are open 24 hours, 7 days a week, 365 days a year.</p>
       <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
         <a href="birthday.html" style="background:#7c3aed;color:#fff;padding:10px 20px;border-radius:22px;text-decoration:none;font-size:13px;font-weight:600">&#x1F382; Birthday Decoration</a>
         <a href="anniversary.html" style="background:#7c3aed;color:#fff;padding:10px 20px;border-radius:22px;text-decoration:none;font-size:13px;font-weight:600">&#x2764;&#xFE0F; Anniversary Decoration</a>
