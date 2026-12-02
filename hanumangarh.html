@@ -51,16 +51,64 @@
   <style>
     .area-list{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:1000px;margin:26px auto 0}
     .area-list span{padding:9px 15px;border:1px solid #e8e0f0;border-radius:22px;background:#fff;color:var(--dark);font-size:.9rem}
-    .service-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;max-width:1000px;margin:30px auto 0}
-    .service-links a{padding:17px 19px;border:1px solid #e8e0f0;border-radius:12px;color:var(--pink);font-weight:600;text-decoration:none;background:#fff}
-    .service-links a:hover{border-color:var(--pink);box-shadow:0 6px 20px rgba(0,0,0,.08)}
+    .service-gallery{display:flex;flex-direction:column;max-width:1100px;margin:34px auto 0}
+    .service-group{padding:24px 0 30px;border-bottom:1px solid #e8e0f0}
+    .service-group:first-child{padding-top:0}
+    .service-group-heading h3{margin:0;font-size:1.15rem}
+    .service-group-heading h3 a{color:var(--dark);text-decoration:none}
+    .service-group-heading h3 a:hover{color:var(--pink)}
+    .service-group-heading p{margin:6px 0 0;color:var(--muted);font-size:.9rem}
+    .service-group-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:18px}
+    .service-image-card{display:block;overflow:hidden;border:1px solid #e8e0f0;border-radius:12px;background:#fff}
+    .service-image-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--gray);transition:transform .25s}
+    .service-image-card:hover img{transform:scale(1.04)}
     .local-copy{max-width:850px;margin:22px auto 0;color:var(--muted);line-height:1.8}
     .local-copy p+p{margin-top:12px}
     .city-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:22px}
     .city-links a{color:var(--pink);font-weight:600}
+    .site-header{position:relative;z-index:10;background:var(--dark);border-bottom:1px solid rgba(255,255,255,.1)}
+    .site-header-inner{max-width:1200px;min-height:72px;margin:0 auto;padding:10px 5%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .site-brand{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;white-space:nowrap}
+    .site-brand-icon{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--pink);font-size:19px}
+    .site-nav{display:flex;align-items:center;justify-content:center;gap:18px}
+    .site-nav a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.84rem;white-space:nowrap}
+    .site-nav a:hover,.site-nav a[aria-current="page"]{color:#d8b4fe}
+    .site-header-cta{display:flex;gap:8px;align-items:center}
+    .site-header-cta a{padding:9px 14px;border-radius:22px;background:#25d366;color:#fff;text-decoration:none;font-size:.82rem;font-weight:700;white-space:nowrap}
+    .site-footer{background:var(--dark);color:rgba(255,255,255,.72);padding:48px 5% 22px}
+    .site-footer-grid{display:grid;grid-template-columns:1.5fr 1fr 2fr 1fr;gap:30px;max-width:1100px;margin:0 auto 34px}
+    .site-footer h2,.site-footer h3{margin:0 0 13px;color:#fff;font-size:1rem}
+    .site-footer p,.site-footer a{font-size:.84rem;line-height:1.8}
+    .site-footer p{max-width:280px}
+    .site-footer a{color:rgba(255,255,255,.72);text-decoration:none}
+    .site-footer a:hover{color:#d8b4fe}
+    .footer-link-list,.footer-service-list{margin:0;padding:0;list-style:none}
+    .footer-link-list li{margin:4px 0}
+    .footer-service-list{display:grid;grid-template-columns:repeat(2,minmax(130px,1fr));gap:2px 14px}
+    .footer-bottom{max-width:1100px;margin:0 auto;border-top:1px solid rgba(255,255,255,.14);padding-top:18px;text-align:center;font-size:.78rem}
+    @media(max-width:900px){.site-header-inner{flex-wrap:wrap;gap:12px}.site-nav{order:3;flex:1 0 100%;justify-content:flex-start;overflow-x:auto;padding:4px 0}.site-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:520px){.site-header-inner{padding:10px 4%}.site-brand{font-size:.96rem}.site-brand-icon{width:34px;height:34px}.site-header-cta a{padding:8px 11px;font-size:.76rem}.site-nav{gap:16px}.site-footer-grid{grid-template-columns:1fr;gap:22px}.footer-service-list{grid-template-columns:repeat(2,minmax(0,1fr))}.service-group-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
   </style>
 </head>
 <body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html" aria-label="Manvi’s Balloon Decor home">
+        <span class="site-brand-icon" aria-hidden="true">🎈</span>
+        <span>Manvi’s Balloon Decor</span>
+      </a>
+      <div class="site-nav" role="navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="ganganagar.html">Sri Ganganagar</a>
+        <a href="hanumangarh.html" aria-current="page">Hanumangarh</a>
+        <a href="#services">Services</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="site-header-cta">
+        <a href="https://wa.me/918949170550">WhatsApp</a>
+      </div>
+    </div>
+  </header>
   <header class="page-header">
     <p class="breadcrumb-inline"><a href="index.html">Home</a><span>›</span>Hanumangarh</p>
     <h1>Balloon Decoration in Hanumangarh</h1>
@@ -90,30 +138,222 @@
         <span>Indira Chowk</span><span>College Road</span><span>Satipura</span>
       </div>
     </section>
-    <section class="cards-section">
+    <section class="cards-section" id="services">
       <div class="tc">
         <span class="stag">Our services</span>
         <h2 class="stitle">Decoration for your celebration</h2>
         <p class="ssub">Choose a service to explore setup ideas, then contact us to discuss your date and requirements.</p>
       </div>
-      <nav class="service-links" aria-label="Decoration services">
-        <a href="birthday.html">Birthday Decoration</a>
-        <a href="kids-birthday.html">Kids Birthday Decoration</a>
-        <a href="anniversary.html">Anniversary Decoration</a>
-        <a href="baby-shower.html">Baby Shower Decoration</a>
-        <a href="first-night.html">First Night Room Decoration</a>
-        <a href="stage.html">Wedding &amp; Stage Decoration</a>
-        <a href="welcome-baby.html">Welcome Baby Decoration</a>
-        <a href="naming.html">Naming Ceremony Decoration</a>
-        <a href="housewarming.html">Housewarming Decoration</a>
-        <a href="corporate.html">Corporate Event Decoration</a>
-        <a href="car.html">Car Decoration</a>
-        <a href="bachelorette.html">Haldi, Mehndi &amp; Bachelorette Decor</a>
-        <a href="festival.html">Festival Decoration</a>
-        <a href="pet.html">Pet Birthday Decoration</a>
-        <a href="new-opening.html">Shop Opening Decoration</a>
-        <a href="showroom.html">Showroom Launch Decoration</a>
-      </nav>
+      <div class="service-gallery">
+                <section class="service-group">
+          <div class="service-group-heading">
+            <h3><a href="birthday.html">Birthday Decoration</a></h3>
+            <p>Balloon arches and party setups</p>
+          </div>
+          <div class="service-group-gallery">
+            <a class="service-image-card" href="birthday.html"><img src="image/birthday/Outdoor%20Birthday%20Setup.jpg" alt="Outdoor birthday balloon setup in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="birthday.html"><img src="image/birthday/Budget%20Birthday%20Setup.webp" alt="Budget birthday decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="birthday.html"><img src="image/birthday/Gold%20%26%20Black%20Premium%20Setup.webp" alt="Gold and black birthday setup in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="birthday.html"><img src="image/birthday/Grand%20Milestone%20Birthday.avif" alt="Milestone birthday celebration in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="birthday.html"><img src="image/birthday/Rose%20Gold%20Theme.png" alt="Rose gold birthday balloon decor in Hanumangarh" loading="lazy" decoding="async"></a>
+          </div>
+        </section>
+                <section class="service-group">
+          <div class="service-group-heading">
+            <h3><a href="kids-birthday.html">Kids Birthday Decoration</a></h3>
+            <p>Colourful themes for kids’ parties</p>
+          </div>
+          <div class="service-group-gallery">
+            <a class="service-image-card" href="kids-birthday.html"><img src="image/kids-birthday/Fun%20Starter%20Pack.webp" alt="Kids birthday starter decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="kids-birthday.html"><img src="image/kids-birthday/Full%20Theme%20Party%20Setup.jpg" alt="Themed kids party setup in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="kids-birthday.html"><img src="image/kids-birthday/Grand%20Kids%20Party.jpg" alt="Grand kids birthday party in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="kids-birthday.html"><img src="image/kids-birthday/Unicorn%20Princess%20Theme.jpg" alt="Unicorn birthday theme in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="kids-birthday.html"><img src="image/kids-birthday/4.jpg" alt="Colorful kids birthday decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+          </div>
+        </section>
+                <section class="service-group">
+          <div class="service-group-heading">
+            <h3><a href="anniversary.html">Anniversary Decoration</a></h3>
+            <p>Romantic room and celebration decor</p>
+          </div>
+          <div class="service-group-gallery">
+            <a class="service-image-card" href="anniversary.html"><img src="image/Anniversary/Candlelight%20Romantic%20Dinner.jpg" alt="Candlelight anniversary dinner in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="anniversary.html"><img src="image/Anniversary/Hotel%20Room%20Decoration.jpg" alt="Anniversary hotel room decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="anniversary.html"><img src="image/Anniversary/Milestone%20Anniversary.jpg" alt="Milestone anniversary celebration in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="anniversary.html"><img src="image/Anniversary/Premium%20Romantic%20Setup.webp" alt="Premium romantic anniversary setup in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="anniversary.html"><img src="image/Anniversary/Romantic%20Starter%20Setup.webp" alt="Romantic anniversary balloon decor in Hanumangarh" loading="lazy" decoding="async"></a>
+          </div>
+        </section>
+                <section class="service-group">
+          <div class="service-group-heading">
+            <h3><a href="baby-shower.html">Baby Shower Decoration</a></h3>
+            <p>Pastel backdrops and balloon setups</p>
+          </div>
+          <div class="service-group-gallery">
+            <a class="service-image-card" href="baby-shower.html"><img src="image/Baby%20Shower/Pastel%20Balloon%20Wall.webp" alt="Pastel baby shower balloon wall in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="baby-shower.html"><img src="image/Baby%20Shower/Grand%20Baby%20Shower.jpg" alt="Grand baby shower setup in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="baby-shower.html"><img src="image/Baby%20Shower/Outdoor%20Baby%20Shower.jpg" alt="Outdoor baby shower decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="baby-shower.html"><img src="image/Baby%20Shower/Premium%20Baby%20Shower.webp" alt="Premium baby shower decor in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="baby-shower.html"><img src="image/Baby%20Shower/Sweet%20%26%20Simple%20Setup.webp" alt="Sweet and simple baby shower setup in Hanumangarh" loading="lazy" decoding="async"></a>
+          </div>
+        </section>
+                <section class="service-group">
+          <div class="service-group-heading">
+            <h3><a href="first-night.html">First Night Room Decoration</a></h3>
+            <p>Room decor with flowers and balloons</p>
+          </div>
+          <div class="service-group-gallery">
+            <a class="service-image-card" href="first-night.html"><img src="image/First%20Night/Premium%20Bridal%20Room.jpg" alt="Premium bridal room decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="first-night.html"><img src="image/First%20Night/Romantic%20Essentials.avif" alt="Romantic first night room decor in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="first-night.html"><img src="image/First%20Night/Royal%20Luxury%20Setup.jpg" alt="Royal first night room setup in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="first-night.html"><img src="image/First%20Night/Hotel%20Room%20Setup.webp" alt="Hotel room decoration for a first night in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="first-night.html"><img src="image/First%20Night/1.jpg" alt="Rose and balloon room decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+          </div>
+        </section>
+                <section class="service-group">
+          <div class="service-group-heading">
+            <h3><a href="stage.html">Wedding &amp; Stage Decoration</a></h3>
+            <p>Wedding, engagement and reception stages</p>
+          </div>
+          <div class="service-group-gallery">
+            <a class="service-image-card" href="stage.html"><img src="image/Stage%20Decoration/Premium%20Wedding%20Stage.jpg" alt="Premium wedding stage decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="stage.html"><img src="image/Stage%20Decoration/Engagement%20Stage.jpg" alt="Engagement stage setup in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="stage.html"><img src="image/Stage%20Decoration/3.webp" alt="Sangeet stage decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="stage.html"><img src="image/Stage%20Decoration/4.jpg" alt="Grand wedding stage in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="stage.html"><img src="image/Stage%20Decoration/5.jpg" alt="Birthday stage decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+          </div>
+        </section>
+                <section class="service-group">
+          <div class="service-group-heading">
+            <h3><a href="welcome-baby.html">Welcome Baby Decoration</a></h3>
+            <p>Newborn welcome and homecoming decor</p>
+          </div>
+          <div class="service-group-gallery">
+            <a class="service-image-card" href="welcome-baby.html"><img src="image/Welcome%20Baby/Grand%20Welcome%20Home.jpg" alt="Grand newborn welcome home decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="welcome-baby.html"><img src="image/Welcome%20Baby/Sweet%20Welcome.webp" alt="Sweet welcome baby balloon decor in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="welcome-baby.html"><img src="image/Welcome%20Baby/Welcome%20%2B%20Photo%20Setup.jpg" alt="Welcome baby photo setup in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="welcome-baby.html"><img src="image/Welcome%20Baby/Family%20Welcome%20Celebration.webp" alt="Family welcome baby celebration in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="welcome-baby.html"><img src="image/Welcome%20Baby/1.jpg" alt="Welcome home baby balloon setup in Hanumangarh" loading="lazy" decoding="async"></a>
+          </div>
+        </section>
+                <section class="service-group">
+          <div class="service-group-heading">
+            <h3><a href="naming.html">Naming Ceremony Decoration</a></h3>
+            <p>Naamkaran celebration setups</p>
+          </div>
+          <div class="service-group-gallery">
+            <a class="service-image-card" href="naming.html"><img src="image/Naming%20Ceremony/Grand%20Naamkaran%20Celebration.jpg" alt="Grand naamkaran ceremony in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="naming.html"><img src="image/Naming%20Ceremony/Modern%20Naming%20Ceremony.jpg" alt="Modern naming ceremony decor in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="naming.html"><img src="image/Naming%20Ceremony/Premium%20Naamkaran%20Setup.webp" alt="Premium naamkaran setup in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="naming.html"><img src="image/Naming%20Ceremony/Traditional%20Setup.jpg" alt="Traditional naming ceremony setup in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="naming.html"><img src="image/Naming%20Ceremony/1.jpg" alt="Naming ceremony balloon decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+          </div>
+        </section>
+                <section class="service-group">
+          <div class="service-group-heading">
+            <h3><a href="housewarming.html">Housewarming Decoration</a></h3>
+            <p>Griha Pravesh and new-home decor</p>
+          </div>
+          <div class="service-group-gallery">
+            <a class="service-image-card" href="housewarming.html"><img src="image/House%20Warming/Grand%20Housewarming.jpg" alt="Grand housewarming party decor in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="housewarming.html"><img src="image/House%20Warming/Housewarming%20Party.png" alt="Housewarming celebration decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="housewarming.html"><img src="image/House%20Warming/Premium%20Housewarming.avif" alt="Premium housewarming setup in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="housewarming.html"><img src="image/House%20Warming/Traditional%20Griha%20Pravesh.jpg" alt="Traditional griha pravesh decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="housewarming.html"><img src="image/House%20Warming/1.jpg" alt="New home welcome balloon decor in Hanumangarh" loading="lazy" decoding="async"></a>
+          </div>
+        </section>
+                <section class="service-group">
+          <div class="service-group-heading">
+            <h3><a href="corporate.html">Corporate Event Decoration</a></h3>
+            <p>Office parties, launches and events</p>
+          </div>
+          <div class="service-group-gallery">
+            <a class="service-image-card" href="corporate.html"><img src="image/Corporate%20Event/Office%20Party%20Setup.webp" alt="Office party decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="corporate.html"><img src="image/Corporate%20Event/Product%20Launch%20Event.jpg" alt="Product launch event setup in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="corporate.html"><img src="image/Corporate%20Event/Award%20Night%20Decoration.jpg" alt="Corporate award night decor in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="corporate.html"><img src="image/Corporate%20Event/Brand%20Activation%20Setup.jpg" alt="Brand activation event decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="corporate.html"><img src="image/Corporate%20Event/1.webp" alt="Product launch balloon decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+          </div>
+        </section>
+                <section class="service-group">
+          <div class="service-group-heading">
+            <h3><a href="car.html">Car Decoration</a></h3>
+            <p>Wedding and celebration car decor</p>
+          </div>
+          <div class="service-group-gallery">
+            <a class="service-image-card" href="car.html"><img src="image/Car%20Decoration/Premium%20Bridal%20Car.webp" alt="Premium bridal car decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="car.html"><img src="image/Car%20Decoration/Simple%20Wedding%20Car.jpg" alt="Simple wedding car decor in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="car.html"><img src="image/Car%20Decoration/Luxury%20Car%20Full%20Decor.jpg" alt="Luxury wedding car decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="car.html"><img src="image/Car%20Decoration/Birthday%20Car%20Surprise.jpg" alt="Birthday surprise car decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="car.html"><img src="image/Car%20Decoration/car2.jpg" alt="Wedding car balloon decor in Hanumangarh" loading="lazy" decoding="async"></a>
+          </div>
+        </section>
+                <section class="service-group">
+          <div class="service-group-heading">
+            <h3><a href="bachelorette.html">Haldi, Mehndi &amp; Bachelorette Decor</a></h3>
+            <p>Pre-wedding celebration decoration</p>
+          </div>
+          <div class="service-group-gallery">
+            <a class="service-image-card" href="bachelorette.html"><img src="image/Bachelorette%20%20Haldi/Haldi%20Ceremony%20Setup.webp" alt="Haldi ceremony decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="bachelorette.html"><img src="image/Bachelorette%20%20Haldi/Mehandi%20Ceremony%20Setup.webp" alt="Mehndi ceremony decor in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="bachelorette.html"><img src="image/Bachelorette%20%20Haldi/Bachelorette%20Party%20Setup.jpg" alt="Bachelorette party setup in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="bachelorette.html"><img src="image/Bachelorette%20%20Haldi/Grand%20Pre-Wedding%20Combo.jpg" alt="Grand pre-wedding celebration decor in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="bachelorette.html"><img src="image/Bachelorette%20%20Haldi/1.webp" alt="Pre-wedding balloon decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+          </div>
+        </section>
+                <section class="service-group">
+          <div class="service-group-heading">
+            <h3><a href="festival.html">Festival Decoration</a></h3>
+            <p>Festive home and office decor</p>
+          </div>
+          <div class="service-group-gallery">
+            <a class="service-image-card" href="festival.html"><img src="image/Festival%20Decoration/Diwali%20Decoration.webp" alt="Diwali home decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="festival.html"><img src="image/Festival%20Decoration/Christmas%20Decoration.jpg" alt="Christmas celebration decor in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="festival.html"><img src="image/Festival%20Decoration/New%20Year%20Eve%20Party.webp" alt="New year party decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="festival.html"><img src="image/Festival%20Decoration/Office%20Festival%20Decoration.jpg" alt="Office festival decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="festival.html"><img src="image/Festival%20Decoration/Holi%20Celebration.jpeg" alt="Holi celebration decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+          </div>
+        </section>
+                <section class="service-group">
+          <div class="service-group-heading">
+            <h3><a href="pet.html">Pet Birthday Decoration</a></h3>
+            <p>Birthday setups for your pets</p>
+          </div>
+          <div class="service-group-gallery">
+            <a class="service-image-card" href="pet.html"><img src="image/Pet%20Birthday/Grand%20Pawty.jpeg" alt="Grand pet birthday party in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="pet.html"><img src="image/Pet%20Birthday/Doggo%20Birthday.jpg" alt="Dog birthday decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="pet.html"><img src="image/Pet%20Birthday/Gotcha%20Day.webp" alt="Pet gotcha day celebration in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="pet.html"><img src="image/Pet%20Birthday/Kitty%20Party.jpg" alt="Cat birthday celebration in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="pet.html"><img src="image/Pet%20Birthday/Pet%20Photo%20Shoot%20Setup.webp" alt="Pet birthday photo setup in Hanumangarh" loading="lazy" decoding="async"></a>
+          </div>
+        </section>
+                <section class="service-group">
+          <div class="service-group-heading">
+            <h3><a href="new-opening.html">Shop Opening Decoration</a></h3>
+            <p>Store launches and inaugurations</p>
+          </div>
+          <div class="service-group-gallery">
+            <a class="service-image-card" href="new-opening.html"><img src="image/New%20Opening/Premium%20Grand%20Opening.webp" alt="Grand shop opening decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="new-opening.html"><img src="image/New%20Opening/Shop%20Launch%20Basic.jpg" alt="Shop launch decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="new-opening.html"><img src="image/New%20Opening/Shop%20Launch1.webp" alt="Store opening balloon decor in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="new-opening.html"><img src="image/New%20Opening/Restaurant%20Cafe%20Opening.jpg" alt="Cafe opening setup in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="new-opening.html"><img src="image/New%20Opening/Boutique%20Launch6.jpg" alt="Boutique launch decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+          </div>
+        </section>
+                <section class="service-group">
+          <div class="service-group-heading">
+            <h3><a href="showroom.html">Showroom Launch Decoration</a></h3>
+            <p>Showroom openings and brand events</p>
+          </div>
+          <div class="service-group-gallery">
+            <a class="service-image-card" href="showroom.html"><img src="image/Corporate%20Showroom/Showroom%20Launch.webp" alt="Showroom launch event decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="showroom.html"><img src="image/Corporate%20Showroom/Showroom%20Launch%20Basic.jpg" alt="Showroom opening setup in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="showroom.html"><img src="image/Corporate%20Showroom/Corporate%20Launch6.jpeg" alt="Automobile showroom launch decor in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="showroom.html"><img src="image/Corporate%20Showroom/Jewellery%20Launch4.jpg" alt="Jewellery showroom launch decoration in Hanumangarh" loading="lazy" decoding="async"></a>
+            <a class="service-image-card" href="showroom.html"><img src="image/Corporate%20Showroom/Premium%20Brand%20Event2.webp" alt="Premium brand showroom event in Hanumangarh" loading="lazy" decoding="async"></a>
+          </div>
+        </section>
+      </div>
     </section>
     <section class="tc">
       <span class="stag">Plan an event</span>
@@ -123,5 +363,52 @@
       <div class="city-links"><a href="ganganagar.html">Decoration in Sri Ganganagar</a><a href="contact.html">Contact us</a></div>
     </section>
   </main>
+  <footer class="site-footer">
+    <div class="site-footer-grid">
+      <div>
+        <h2>Manvi’s Balloon Decor</h2>
+        <p>Balloon and event decoration for birthdays, family celebrations and business events in Hanumangarh and Sri Ganganagar.</p>
+      </div>
+      <div>
+        <h3>City pages</h3>
+        <ul class="footer-link-list">
+          <li><a href="ganganagar.html">Sri Ganganagar areas</a></li>
+          <li><a href="hanumangarh.html">Hanumangarh areas</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="gallery.html">Decoration gallery</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Our services</h3>
+        <ul class="footer-service-list">
+          <li><a href="birthday.html">Birthday decoration</a></li>
+          <li><a href="kids-birthday.html">Kids birthday</a></li>
+          <li><a href="anniversary.html">Anniversary</a></li>
+          <li><a href="baby-shower.html">Baby shower</a></li>
+          <li><a href="first-night.html">First night room</a></li>
+          <li><a href="stage.html">Wedding stage</a></li>
+          <li><a href="welcome-baby.html">Welcome baby</a></li>
+          <li><a href="naming.html">Naming ceremony</a></li>
+          <li><a href="housewarming.html">Housewarming</a></li>
+          <li><a href="corporate.html">Corporate events</a></li>
+          <li><a href="car.html">Car decoration</a></li>
+          <li><a href="bachelorette.html">Haldi &amp; mehndi</a></li>
+          <li><a href="festival.html">Festival decoration</a></li>
+          <li><a href="pet.html">Pet birthday</a></li>
+          <li><a href="new-opening.html">Shop opening</a></li>
+          <li><a href="showroom.html">Showroom launch</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Get in touch</h3>
+        <ul class="footer-link-list">
+          <li><a href="tel:+918949170550">Call: +91 89491 70550</a></li>
+          <li><a href="https://wa.me/918949170550">WhatsApp us</a></li>
+          <li><a href="contact.html">Contact page</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© Manvi’s Balloon Decor. All rights reserved.</div>
+  </footer>
 </body>
 </html>
